@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* 引入动画插件 */
+@plugin "tailwindcss-animate";
+
+/* Tailwind v4 默认暗色模式跟随系统 (media 策略)。
+  你的代码是通过给 html 标签加 .dark 类名来控制的 (class 策略)。
+  因此需要用下面的代码覆盖默认的 dark 变体行为：
+*/
+@variant dark (&:where(.dark, .dark *));
+
+/* Next.js 默认样式重置 
+  (保留你项目中原有的，或者使用下面这个基础配置)
+*/
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -8,19 +20,15 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* 确保 html 标签平滑过渡背景色 */
+html {
+  transition: background-color 0.5s;
 }
 
+/* 这是一个很好的习惯，防止通过 transform 动画时出现字体模糊 */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
